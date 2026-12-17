@@ -198,6 +198,13 @@
       if(!/^https?:\/\//i.test(destination))throw new Error(t("badUrl"));
       if(slug&&!/^[A-Za-z0-9_-]{4,32}$/.test(slug))throw new Error(t("badSlug"));
       $("#createLinkSubmit").disabled=true;message($("#createLinkMessage"),t("loading"));
+      if(state.demo){
+        const demoSlug=slug||((crypto.randomUUID?crypto.randomUUID().replace(/-/g,""):Math.random().toString(36).slice(2,10)).slice(0,8));
+        if(state.links.some(item=>item.slug===demoSlug))throw new Error(state.language==="ar"?"الاسم المختصر مستخدم بالفعل في النسخة التجريبية.":"That alias is already used in this demo.");
+        state.links.unshift({id:"demo-"+Date.now(),slug:demoSlug,title:title||new URL(destination).hostname,destination_url:destination,created_at:new Date().toISOString(),is_active:true,expires_at});
+        $("#createLinkForm").reset();$("#linkModal").classList.add("hidden");toast(t("linkCreated"));renderDashboard();showPage("links");
+        await copyText(shortUrl(demoSlug));return;
+      }
       const data=await api("",{method:"POST",body:{action:"create",destination_url:destination,title:title||null,slug:slug||undefined,expires_at}});
       if(!data.link)throw new Error(t("networkError"));
       $("#createLinkForm").reset();$("#linkModal").classList.add("hidden");toast(t("linkCreated"));await loadDashboard();showPage("links");
@@ -207,12 +214,15 @@
   }
   async function deleteLink(id){
     if(!confirm(t("confirmDelete")))return;
-    try{await api("",{method:"DELETE",query:"&id="+encodeURIComponent(id)});toast(t("linkDeleted"));await loadDashboard();}
-    catch(e){toast(e.message||t("networkError"));}
+    try{
+      if(state.demo){state.links=state.links.filter(link=>link.id!==id);renderDashboard();toast(t("linkDeleted"));return;}
+      await api("",{method:"DELETE",query:"&id="+encodeURIComponent(id)});toast(t("linkDeleted"));await loadDashboard();
+    }catch(e){toast(e.message||t("networkError"));}
   }
   async function toggleLink(link){
     const next=link.is_active===false;
     try{
+      if(state.demo){link.is_active=next;renderDashboard();toast(t(next?"resumedDone":"pausedDone"));return;}
       await api("",{method:"PATCH",query:"&id="+encodeURIComponent(link.id),body:{is_active:next}});
       toast(t(next?"resumedDone":"pausedDone"));
       await loadDashboard();
@@ -224,7 +234,6 @@
     return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
   }
   function openEditLink(link){
-    if(state.demo){toast(t("demoOnly"));return;}
     state.editingLinkId=link.id;
     $("#editLinkTitle").value=link.title||"";
     $("#editLinkExpiry").value=localDateTime(link.expires_at);
@@ -243,6 +252,12 @@
         message($("#editLinkMessage"),state.language==="ar"?"اختر موعد انتهاء في المستقبل.":"Choose an expiration time in the future.",true);return;
       }
       expires_at=date.toISOString();
+    }
+    if(state.demo){
+      const link=state.links.find(item=>item.id===id);
+      if(link){link.title=title||null;link.expires_at=expires_at;}
+      $("#editLinkModal").classList.add("hidden");state.editingLinkId=null;
+      renderDashboard();toast(state.language==="ar"?"تم حفظ تعديلات الرابط في النسخة التجريبية.":"Demo link changes saved.");return;
     }
     const button=$("#editLinkSubmit");button.disabled=true;
     message($("#editLinkMessage"),t("loading"));
