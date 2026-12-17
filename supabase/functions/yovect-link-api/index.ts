@@ -2,7 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "https://odlxbzwnpveywmzbjvnr.supabase.co";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY") ?? "";
 const ALLOWED_ORIGIN = "https://yovect-link-goo26.vercel.app";
-const ALLOWED_ORIGINS = new Set([ALLOWED_ORIGIN,"https://yovect-link-platform.vercel.app","https://yovect-link-platform-goo26.vercel.app"]);
+const ALLOWED_ORIGINS = new Set([ALLOWED_ORIGIN,"https://yovect-link-platform.vercel.app","https://yovect-link-platform-goo26.vercel.app","https://yovect-link-platform-git-main-goo26.vercel.app"]);
 const corsFor = (origin:string|null) => ({"Access-Control-Allow-Origin":origin && ALLOWED_ORIGINS.has(origin) ? origin : ALLOWED_ORIGIN,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-supabase-api-version, x-supabase-auth-token","Access-Control-Allow-Methods":"GET, POST, PATCH, DELETE, OPTIONS","Vary":"Origin"});
 const json=(body:unknown,status=200,origin:string|null=ALLOWED_ORIGIN)=>new Response(JSON.stringify(body),{status,headers:{...corsFor(origin),"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 const dbHeaders=()=>({apikey:SERVICE_KEY,Authorization:`Bearer ${SERVICE_KEY}`,"Content-Type":"application/json"});
