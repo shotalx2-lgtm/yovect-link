@@ -9,3 +9,13 @@
 .redirect-loader i{display:block;height:100%;width:35%;border-radius:5px;background:var(--green);animation:redirect-progress 1.2s ease-in-out infinite alternate}
 @keyframes redirect-progress{from{transform:translateX(-10%)}to{transform:translateX(190%)}}
 .redirect-home{margin-top:22px;color:var(--green);font-size:9px}
+
+/* Redirect screen — aligned with the YOVECT LINK blue/white identity */
+.redirect-body{background:radial-gradient(circle at 50% 42%,rgba(21,94,239,.10),transparent 36%),var(--bg)}
+.redirect-shell{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:var(--shadow)}
+.redirect-shell>img{filter:drop-shadow(0 0 18px rgba(21,94,239,.18))}
+.redirect-loader{background:#e5ecf7}
+.redirect-loader i{background:linear-gradient(90deg,#155eef,#ffd43b)}
+.redirect-home{color:#155eef;font-weight:700}
+body:not(.light) .redirect-loader{background:#243653}
+body:not(.light) .redirect-home{color:#9fc0ff}
