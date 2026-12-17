@@ -141,21 +141,21 @@
   }
   function filterLinks(){const q=String($("#linkSearch")?.value||"").trim().toLowerCase();return q?state.links.filter(l=>(l.slug+" "+(l.title||"")+" "+l.destination_url).toLowerCase().includes(q)):state.links;}
   function updatePageTitle(){const active=$(".side-link.active");if(active){const key=active.querySelector("b")?.textContent||t("overview");if($("#pageTitle"))$("#pageTitle").textContent=key;}}
-  function showPage(page){
+  function showPage(page,shouldLoad=true){
     state.page=page;
     $$(".dash-page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
     $$(".side-link[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-    updatePageTitle();if(page==="analytics"||page==="overview")loadDashboard().catch(e=>toast(e.message));
+    updatePageTitle();if(shouldLoad&&(page==="analytics"||page==="overview"))loadDashboard().catch(e=>toast(e.message));
     if(page==="links")renderDashboard();
   }
   async function enterApp(){
-    $("#publicView").classList.add("hidden");$("#appView").classList.remove("hidden");
+    $("#mainHeader").classList.add("hidden");$("#publicView").classList.add("hidden");$("#appView").classList.remove("hidden");
     $("#loginOpen").classList.add("hidden");$("#signupOpen").classList.add("hidden");$("#accountButton").classList.remove("hidden");
-    showPage("overview");await loadDashboard();
+    showPage("overview",false);await loadDashboard();
   }
   function leaveApp(){
     state.user=null;state.session=null;state.links=[];state.analytics=null;
-    $("#appView").classList.add("hidden");$("#publicView").classList.remove("hidden");
+    $("#appView").classList.add("hidden");$("#publicView").classList.remove("hidden");$("#mainHeader").classList.remove("hidden");
     $("#loginOpen").classList.remove("hidden");$("#signupOpen").classList.remove("hidden");$("#accountButton").classList.add("hidden");
   }
   async function createLink(event){
