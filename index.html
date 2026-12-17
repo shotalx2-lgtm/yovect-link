@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261217-2">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261217-3">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
-  <script src="/assets/app.js?v=20261217-2" defer></script>
+  <script src="/assets/app.js?v=20261217-3" defer></script>
 </head>
 <body class="light">
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -111,9 +111,22 @@
       <button class="side-link" data-page="settings"><span>⚙</span><b data-i18n="settings">الإعدادات</b></button>
       <div class="sidebar-bottom"><div class="help-card"><span>✦</span><b data-i18n="needHelp">تحتاج مساعدة؟</b><small data-i18n="helpText">تواصل معنا عند مواجهة مشكلة.</small><a href="mailto:yovectlink@gmail.com">yovectlink@gmail.com ↗</a></div><button class="side-link logout-link" id="logoutBtn"><span>↪</span><b data-i18n="logout">تسجيل الخروج</b></button></div>
     </aside>
+    <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="إغلاق القائمة"></button>
     <section class="dashboard-area">
-      <div class="dash-top"><div><span class="dash-date" id="dashDate"></span><h1 id="pageTitle" data-i18n="overview">نظرة عامة</h1></div><div class="dash-user"><button class="icon-btn" id="dashTheme">◐</button><button class="language-btn" id="dashLanguage">EN</button><div class="user-chip"><span class="user-avatar" id="userInitial">Y</span><span><b id="userName">YOVECT USER</b><small id="userEmail">account@email.com</small></span></div></div></div>
-      <div class="dashboard-content">
+      <div class="dash-top">
+        <div class="dash-topbar">
+          <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+          <a class="brand dash-brand" href="#" aria-label="YOVECT LINK"><img src="/assets/logo.svg" alt=""><span>YOVECT <b>LINK</b><small>SMART LINK PLATFORM</small></span></a>
+          <button class="btn btn-primary top-new-link" type="button" data-action="new-link" aria-label="إنشاء رابط قصير"><span>＋</span><b data-i18n="newLink">إنشاء رابط جديد +</b></button>
+          <div class="dash-user">
+            <button class="icon-btn" id="dashTheme" aria-label="تغيير المظهر">◐</button>
+            <button class="language-btn" id="dashLanguage">EN</button>
+            <div class="user-chip"><span class="user-avatar" id="userInitial">Y</span><span><b id="userName">YOVECT USER</b><small id="userEmail">account@email.com</small></span></div>
+          </div>
+        </div>
+        <div class="dash-heading"><h1 id="pageTitle" data-i18n="overview">نظرة عامة</h1><span class="dash-date" id="dashDate"></span></div>
+      </div>
+<div class="dashboard-content">
         <section class="dash-page active" id="page-overview">
           <div class="welcome-banner"><div><span class="welcome-label" data-i18n="welcome">أهلًا بك في YOVECT LINK</span><h2 data-i18n="welcomeTitle">كل روابطك، في مكان واحد.</h2><p data-i18n="welcomeText">أنشئ رابطًا جديدًا أو راجع أداء روابطك الحالية.</p><button class="btn btn-primary" data-action="new-link" data-i18n="newLink">إنشاء رابط جديد +</button></div><div class="banner-art"><div class="banner-ring"></div><img src="/assets/logo.svg" alt=""></div></div>
           <div class="stats-grid"><article class="stat-box"><span data-i18n="totalLinks">إجمالي الروابط</span><strong id="totalLinks">—</strong><small data-i18n="yourLinksCount">روابطك المنشأة</small><i>↗</i></article><article class="stat-box"><span data-i18n="totalVisits">إجمالي الزيارات</span><strong id="totalVisits">—</strong><small data-i18n="allTimeOpens">مرات فتح الروابط المسجلة</small><i>⌁</i></article><article class="stat-box"><span data-i18n="visitsWeek">زيارات آخر 7 أيام</span><strong id="weekVisits">—</strong><small data-i18n="recentActivity">النشاط الأخير</small><i>▥</i></article><article class="stat-box"><span data-i18n="accountStatus">حالة الحساب</span><strong class="status-live" data-i18n="active">نشط</strong><small data-i18n="verifiedSession">جلسة موثقة</small><i>✓</i></article></div>
