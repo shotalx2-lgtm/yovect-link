@@ -357,9 +357,13 @@
     $("#linkStatsClose").addEventListener("click",()=>$("#linkAnalyticsModal").classList.add("hidden"));$("#linkAnalyticsModal").addEventListener("click",e=>{if(e.target.id==="linkAnalyticsModal")$("#linkAnalyticsModal").classList.add("hidden");});
     $("#createLinkForm").addEventListener("submit",createLink);$("#qrClose").addEventListener("click",()=>$("#qrModal").classList.add("hidden"));$("#qrModal").addEventListener("click",e=>{if(e.target.id==="qrModal")$("#qrModal").classList.add("hidden");});$("#downloadQr").addEventListener("click",downloadQr);
     $("#logoutBtn").addEventListener("click",logout);$("#saveProfile").addEventListener("click",saveProfile);
+    $("#mobileMenuToggle")?.addEventListener("click",()=>{const opened=$("#appView").classList.toggle("sidebar-open");$("#mobileMenuToggle")?.setAttribute("aria-expanded",String(opened));});
+    $("#sidebarBackdrop")?.addEventListener("click",()=>{$("#appView").classList.remove("sidebar-open");$("#mobileMenuToggle")?.setAttribute("aria-expanded","false");});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"){$("#appView").classList.remove("sidebar-open");$("#mobileMenuToggle")?.setAttribute("aria-expanded","false");}});
+
     $("#linkSearch").addEventListener("input",()=>renderLinkRows($("#linksList"),filterLinks(),false));
     $$("[data-action='new-link']").forEach(b=>b.addEventListener("click",()=>{$("#createLinkMessage").textContent="";$("#linkModal").classList.remove("hidden");}));
-    $$("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+    $("[data-page]").forEach(b=>b.addEventListener("click",()=>{showPage(b.dataset.page);$("#appView").classList.remove("sidebar-open");$("#mobileMenuToggle")?.setAttribute("aria-expanded","false");}));
     $("#settingsArabic").addEventListener("click",()=>{state.language="ar";localStorage.setItem("yv_language","ar");applyLanguage();renderDashboard();});
     $("#settingsEnglish").addEventListener("click",()=>{state.language="en";localStorage.setItem("yv_language","en");applyLanguage();renderDashboard();});
     $("#settingsDark").addEventListener("click",()=>setTheme("dark"));$("#settingsLight").addEventListener("click",()=>setTheme("light"));
