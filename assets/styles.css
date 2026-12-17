@@ -419,3 +419,30 @@ body:not(.light) .payout-options span small{color:#f3d17d}
   .public-footer nav{gap:14px}
   .public-footer>small{grid-column:auto}
 }
+
+/* Per-link analytics detail panel */
+.link-stats-modal{width:min(760px,calc(100% - 28px));max-height:min(90vh,900px);overflow:auto}
+.link-stats-modal .auth-sub{direction:ltr;text-align:right;overflow-wrap:anywhere}
+.link-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.link-stats-kpi{padding:15px 16px;border:1px solid var(--border);border-radius:13px;background:var(--surface2)}
+.link-stats-kpi small{display:block;color:var(--muted);font-size:10px}
+.link-stats-kpi strong{display:block;margin-top:7px;color:var(--text);font-size:25px;font-weight:850;font-variant-numeric:tabular-nums}
+.link-stats-section{min-width:0;margin-top:16px;padding:15px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.link-stats-section h3{margin:0 0 12px;color:var(--text);font-size:11px;font-weight:800}
+.link-stats-chart{min-height:170px}
+.link-stats-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.breakdown-list{display:grid;gap:8px}
+.breakdown-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 9px;border-radius:9px;background:var(--surface2);font-size:10px;color:var(--muted)}
+.breakdown-row span{min-width:0;overflow-wrap:anywhere}
+.breakdown-row b{flex:none;color:var(--text);font-size:10px;font-variant-numeric:tabular-nums}
+.breakdown-empty{padding:12px 8px;color:var(--muted);font-size:10px;text-align:center}
+.link-stats-modal .data-note{display:block;margin-top:13px;padding:10px 12px;border-radius:10px;background:#fff8df;color:#745b00;font-size:9px;line-height:1.8}
+body:not(.light) .link-stats-modal .data-note{background:rgba(255,212,59,.08);color:#f3d17d}
+@media(max-width:620px){
+  .link-stats-modal{padding:20px 15px;max-height:92vh}
+  .link-stats-grid{gap:8px}
+  .link-stats-kpi{padding:12px}
+  .link-stats-kpi strong{font-size:21px}
+  .link-stats-columns{grid-template-columns:1fr}
+  .link-stats-section{padding:12px}
+}
