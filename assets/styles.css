@@ -395,3 +395,27 @@ body:not(.light) .setting-choice button:hover,body:not(.light) .setting-choice b
   .welcome-banner{padding:13px}
   .banner-art{width:82px}
 }
+
+/* Public footer, link editor and planned payout labels */
+.public-footer{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px 24px;
+  padding-top:25px;padding-bottom:32px;margin-bottom:15px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:10px
+}
+.public-footer-brand{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:900;font-size:13px}
+.public-footer-brand img{width:32px;height:32px}
+.public-footer-brand b{color:var(--green)}
+.public-footer p{margin:0}
+.public-footer nav{display:flex;gap:17px;flex-wrap:wrap}
+.public-footer nav a{color:var(--muted);transition:color .15s}
+.public-footer nav a:hover{color:var(--green)}
+.public-footer>small{grid-column:1/-1;color:var(--muted);font-size:9px}
+#editLinkExpiry{direction:ltr;text-align:left}
+.payout-options span small{display:block;margin-top:4px;color:#966500;font:500 8px system-ui,sans-serif}
+body:not(.light) .public-footer nav a:hover{color:#a9c7ff}
+body:not(.light) .payout-options span small{color:#f3d17d}
+@media(max-width:700px){
+  .public-footer{grid-template-columns:1fr;gap:10px;padding-top:20px}
+  .public-footer nav{gap:14px}
+  .public-footer>small{grid-column:auto}
+}
