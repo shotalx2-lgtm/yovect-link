@@ -37,7 +37,7 @@
   function setAuthMode(mode,reset=true){
     state.authMode=mode;
     const signup=mode==="signup",forgot=mode==="forgot",resetMode=mode==="reset";
-    $(".auth-tabs button").forEach(b=>b.classList.toggle("selected",b.dataset.authTab===mode));
+    $$(".auth-tabs button").forEach(b=>b.classList.toggle("selected",b.dataset.authTab===mode));
     $(".auth-tabs").classList.toggle("hidden",resetMode);
     $("#authTitle").textContent=signup?t("signupWelcome"):forgot?(state.language==="ar"?"استعادة كلمة المرور":"Reset your password"):resetMode?(state.language==="ar"?"اختر كلمة مرور جديدة":"Choose a new password"):t("loginWelcome");
     $("#authSubtitle").textContent=signup?t("signupSubtitle"):forgot?(state.language==="ar"?"أدخل بريدك لإرسال رابط الاستعادة.":"Enter your email to receive a reset link."):resetMode?(state.language==="ar"?"اكتب كلمة مرور جديدة ثم أكدها لحماية حسابك.":"Set and confirm a new password for your account."):t("loginSubtitle");
