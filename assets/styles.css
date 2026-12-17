@@ -734,3 +734,20 @@ body:not(.light) .welcome-banner h2,body:not(.light) .welcome-banner p{color:#ff
   .side-link.active{background:#103fa8!important;color:#fff!important}
   .side-link.active span,.side-link.active b{color:#fff!important}
 }
+
+/* Remove leftover green/red/yellow interface accents. Yellow stays on logo/artwork only. */
+.trust-row i,.secure-mark,.secure-pill span,.security-points,.status-live,
+.stat-icon-alt,.help-card>span{color:#103fa8!important}
+.window-dots i:first-child,.window-dots i:nth-child(2),.window-dots i:nth-child(3){
+  background:#103fa8!important
+}
+.demo-banner{
+  background:#fff!important;color:#080808!important;border:1px solid #103fa8!important
+}
+.demo-banner b,.demo-banner small{color:#080808!important}
+.demo-banner button{
+  background:#103fa8!important;border:1px solid #103fa8!important;color:#fff!important
+}
+.link-progress span{background:#103fa8!important;box-shadow:none!important}
+.chart-bar{background:#103fa8!important;box-shadow:none!important}
+.status-live{color:#103fa8!important}
