@@ -24,9 +24,9 @@
     if($("#authTitle"))setAuthMode(state.authMode,false);
     updatePageTitle();
   }
-  function applyTheme(){document.body.classList.toggle("light",state.theme==="light");localStorage.setItem("yv_theme",state.theme);}
+  function applyTheme(){const systemLight=!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);const light=state.theme==="light"||(state.theme==="system"&&systemLight);document.body.classList.toggle("light",light);localStorage.setItem("yv_theme",state.theme);}
   function toggleLanguage(){state.language=state.language==="ar"?"en":"ar";localStorage.setItem("yv_language",state.language);applyLanguage();if(state.user)renderDashboard();}
-  function toggleTheme(){state.theme=state.theme==="light"?"dark":"light";applyTheme();}
+  function toggleTheme(){state.theme=document.body.classList.contains("light")?"dark":"light";applyTheme();}
   function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(state.toastTimer);state.toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
   function message(el,text,error){el.textContent=text;el.classList.toggle("error",!!error);}
   function setAuthMode(mode,reset=true){
@@ -37,8 +37,11 @@
     $("#authTitle").textContent=signup?t("signupWelcome"):forgot?(state.language==="ar"?"استعادة كلمة المرور":"Reset your password"):resetMode?(state.language==="ar"?"اختر كلمة مرور جديدة":"Choose a new password"):t("loginWelcome");
     $("#authSubtitle").textContent=signup?t("signupSubtitle"):forgot?(state.language==="ar"?"أدخل بريدك لإرسال رابط الاستعادة.":"Enter your email to receive a reset link."):resetMode?(state.language==="ar"?"اكتب كلمة مرور جديدة ثم أكدها لحماية حسابك.":"Set and confirm a new password for your account."):t("loginSubtitle");
     $("#nameField").classList.toggle("hidden",!signup);
+    $("#emailField").classList.toggle("hidden",resetMode);
+    $("#emailField input").required=!resetMode;
     $("#passwordField").classList.toggle("hidden",forgot);
     $("#passwordField input").required=!forgot;
+    $("#passwordField input").autocomplete=resetMode?"new-password":"current-password";
     $("#confirmPasswordField").classList.toggle("hidden",!resetMode);
     $("#confirmPasswordField input").required=resetMode;
     $("#forgotPassword").classList.toggle("hidden",signup||forgot||resetMode);
@@ -53,7 +56,7 @@
     try{
       if(state.authMode==="signup"){
         if(password.length<8)throw new Error(t("passwordShort"));
-        const {data,error}=await state.supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/"}});
+        const {data,error}=await state.supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/",data:{display_name:name}}});
         if(error)throw error;
         if(data.session){state.session=data.session;state.user=data.user;closeAuth();await enterApp();}
         else{message($("#authMessage"),t("emailSent"));form.reset();}
@@ -64,7 +67,7 @@
         if(password.length<8)throw new Error(t("passwordShort"));
         if(password!==confirmPassword)throw new Error(state.language==="ar"?"كلمتا المرور غير متطابقتين.":"The passwords do not match.");
         const {data,error}=await state.supabase.auth.updateUser({password});if(error)throw error;
-        state.user=data.user||state.user;closeAuth();form.reset();await enterApp();toast(state.language==="ar"?"تم تحديث كلمة المرور بنجاح.":"Password updated successfully.");
+        state.user=data.user||state.user;closeAuth();form.reset();state.passwordRecovery=false;await enterApp();toast(state.language==="ar"?"تم تحديث كلمة المرور بنجاح.":"Password updated successfully.");
       }else{
         const {data,error}=await state.supabase.auth.signInWithPassword({email,password});if(error)throw error;
         state.session=data.session;state.user=data.user;closeAuth();form.reset();await enterApp();
@@ -261,11 +264,13 @@
     $("#settingsArabic").addEventListener("click",()=>{state.language="ar";localStorage.setItem("yv_language","ar");applyLanguage();renderDashboard();});
     $("#settingsEnglish").addEventListener("click",()=>{state.language="en";localStorage.setItem("yv_language","en");applyLanguage();renderDashboard();});
     $("#settingsDark").addEventListener("click",()=>setTheme("dark"));$("#settingsLight").addEventListener("click",()=>setTheme("light"));
-    $("#settingsSystem").addEventListener("click",()=>setTheme(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+    $("#settingsSystem").addEventListener("click",()=>setTheme("system"));
   }
   function setTheme(value){state.theme=value;applyTheme();}
   function init(){
     applyTheme();applyLanguage();wire();
+    const appearance=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)");
+    if(appearance){const followSystem=()=>{if(state.theme==="system")applyTheme();};if(appearance.addEventListener)appearance.addEventListener("change",followSystem);else if(appearance.addListener)appearance.addListener(followSystem); }
     if(!window.supabase||!window.supabase.createClient){toast(t("networkError"));return;}
     state.supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     if(new URLSearchParams(location.search).get("demo")==="1"){startDemo();return;}
