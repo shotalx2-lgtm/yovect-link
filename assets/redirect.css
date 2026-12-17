@@ -19,3 +19,13 @@
 .redirect-home{color:#155eef;font-weight:700}
 body:not(.light) .redirect-loader{background:#243653}
 body:not(.light) .redirect-home{color:#9fc0ff}
+
+/* YOVECT LINK redirect page — white canvas and saturated blue */
+.redirect-body{background:#fff!important}
+.redirect-shell{background:#fff!important;border:1px solid #e5e9f1!important;color:#080808!important;box-shadow:0 16px 44px rgba(10,24,55,.07)!important}
+.redirect-shell h1{color:#080808!important}
+.redirect-shell p{color:#242424!important}
+.redirect-shell>img{filter:none!important}
+.redirect-loader{background:#e5e9f1!important}
+.redirect-loader i{background:#103fa8!important}
+.redirect-home{color:#103fa8!important}
