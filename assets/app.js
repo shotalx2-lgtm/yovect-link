@@ -244,6 +244,7 @@
     applyTheme();applyLanguage();wire();
     if(!window.supabase||!window.supabase.createClient){toast(t("networkError"));return;}
     state.supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    if(new URLSearchParams(location.search).get("demo")==="1"){startDemo();return;}
     state.supabase.auth.onAuthStateChange(async(event,session)=>{
       if(session){state.session=session;state.user=session.user;if(event==="PASSWORD_RECOVERY"){const next=prompt(state.language==="ar"?"أدخل كلمة المرور الجديدة (8 أحرف على الأقل):":"Enter a new password (at least 8 characters):");if(next&&next.length>=8){const {error}=await state.supabase.auth.updateUser({password:next});toast(error?error.message:(state.language==="ar"?"تم تحديث كلمة المرور":"Password updated"));}else if(next)toast(t("passwordShort"));}await enterApp();}
       else if(event==="SIGNED_OUT")leaveApp();
