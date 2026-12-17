@@ -367,7 +367,7 @@
   }
   function setTheme(value){state.theme=value;applyTheme();}
   function init(){
-    applyTheme();applyLanguage();wire();
+    wire();applyTheme();applyLanguage();
     const appearance=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)");
     if(appearance){const followSystem=()=>{if(state.theme==="system")applyTheme();};if(appearance.addEventListener)appearance.addEventListener("change",followSystem);else if(appearance.addListener)appearance.addListener(followSystem); }
     if(!window.supabase||!window.supabase.createClient){toast(t("networkError"));return;}
