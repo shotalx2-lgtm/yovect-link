@@ -63,12 +63,5 @@ body:not(.light) .legal-end{background:#162947;color:#b8c9e4}
 </article>
 <nav class="legal-footer"><a href="/">YOVECT LINK</a><a href="mailto:yovectlink@gmail.com">yovectlink@gmail.com</a><a href="/privacy">Privacy policy</a></nav>
 </main>
-<script>
-document.getElementById("legalLang").addEventListener("click",function(){
-  const english=document.getElementById("legalEn"),isEnglish=!english.hidden;
-  english.hidden=!english.hidden;document.getElementById("legalAr").hidden=isEnglish;
-  document.documentElement.lang=isEnglish?"ar":"en";document.documentElement.dir=isEnglish?"rtl":"ltr";
-  this.textContent=isEnglish?"EN":"عربي";
-});
-</script>
+<script src="/assets/legal.js" defer></script>
 </body></html>
