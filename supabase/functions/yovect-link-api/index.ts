@@ -41,6 +41,34 @@ Deno.serve(async(req:Request)=>{
    for(const event of events){const d=String(event.visited_at??"").slice(0,10);const bucket=days.find((x:any)=>x.date===d);if(bucket)bucket.visits++;}
    return send({total_visits:total,visits_7d:days.reduce((n:number,x:any)=>n+x.visits,0),verified_sample:events.filter((x:any)=>x.is_verified).length,links_count:ids.length,days,sample_truncated:total>events.length,verification_note:"Raw link opens only; not proof of qualified ad views or earnings."});
   }
+  if(req.method==="GET"&&url.searchParams.get("action")==="link-analytics"){
+   const linkId=url.searchParams.get("link_id")??"";
+   if(!/^[0-9a-f-]{36}$/i.test(linkId))return send({error:"معرّف الرابط غير صالح"},400);
+   const owned=await db("yovect_link_short_links?select=id,slug,title&user_id=eq."+encodeURIComponent(user.id)+"&id=eq."+linkId+"&limit=1");
+   const link=owned?.[0];
+   if(!link)return send({error:"الرابط غير موجود"},404);
+   const query="yovect_link_visit_events?select=visited_at,is_verified,device_type,referrer_host,country_code&short_link_id=eq."+linkId+"&order=visited_at.desc&limit=10000";
+   const response=await fetch(SUPABASE_URL+"/rest/v1/"+query,{headers:{...dbHeaders(),Prefer:"count=exact",Range:"0-9999"}});
+   const raw=await response.text();
+   if(!response.ok)throw new Error("Link analytics query failed "+response.status+": "+raw.slice(0,160));
+   const events=raw?JSON.parse(raw):[];
+   const range=response.headers.get("content-range")??"*/0";
+   const total=Number(range.split("/")[1]??events.length)||0;
+   const days=Array.from({length:7},(_,i)=>({date:new Date(Date.now()-(6-i)*86400000).toISOString().slice(0,10),visits:0}));
+   for(const event of events){const day=String(event.visited_at??"").slice(0,10);const bucket=days.find((item:any)=>item.date===day);if(bucket)bucket.visits++;}
+   const group=(key:string)=>{
+    const counts=new Map<string,number>();
+    for(const event of events){const value=String(event[key]??"").trim();if(value)counts.set(value,(counts.get(value)??0)+1);}
+    return [...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([label,count])=>({label,count}));
+   };
+   return send({
+    link,total_visits:total,visits_7d:days.reduce((sum:number,item:any)=>sum+item.visits,0),
+    verified_sample:events.filter((event:any)=>event.is_verified).length,
+    days,devices:group("device_type"),referrers:group("referrer_host"),countries:group("country_code"),
+    sample_truncated:total>events.length,
+    verification_note:"Recorded raw link opens only; not proof of qualified ad views or earnings."
+   });
+  }
   if(req.method==="GET"&&url.searchParams.get("action")==="list"){const rows=await db(`yovect_link_short_links?select=id,slug,destination_url,title,is_active,expires_at,created_at&user_id=eq.${user.id}&order=created_at.desc&limit=200`);return send({links:rows??[]});}
   if(req.method==="POST"){
    const body=await req.json().catch(()=>({}));
