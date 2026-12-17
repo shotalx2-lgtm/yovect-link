@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="YOVECT LINK — أنشئ روابط قصيرة، تابع أداءها، وأدر روابطك من مكان واحد.">
+  <meta property="og:title" content="YOVECT LINK — روابطك بشكل أذكى">
+  <meta property="og:description" content="منصة ذكية لإدارة الروابط وتحليل الزيارات.">
+  <meta property="og:image" content="/assets/logo.svg">
+  <title>YOVECT LINK — روابطك بشكل أذكى</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="YOVECT LINK home"><img src="/assets/logo.svg" alt=""><span>YOVECT <b>LINK</b><small>LINK SMARTER. GROW FASTER.</small></span></a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#features" data-i18n="navFeatures">المميزات</a>
+      <a href="#how" data-i18n="navHow">كيف يعمل</a>
+      <a href="#security" data-i18n="navSecurity">الأمان</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Theme">◐</button>
+      <button class="language-btn" id="languageToggle">EN</button>
+      <button class="btn btn-ghost btn-small" id="loginOpen" data-i18n="login">تسجيل الدخول</button>
+      <button class="btn btn-primary btn-small" id="signupOpen" data-i18n="getStarted">ابدأ الآن <span>↗</span></button>
+      <button class="avatar-btn hidden" id="accountButton" aria-label="Account">Y</button>
+    </div>
+  </header>
+
+  <main id="publicView">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="heroTag">منصة الروابط الذكية</span><span class="eyebrow-line"></span></div>
+        <h1 data-i18n="heroTitle">روابط أقصر.<br><em>نتائج أكبر.</em></h1>
+        <p class="hero-description" data-i18n="heroText">حوّل روابطك الطويلة إلى روابط أنيقة، تابع الزيارات، وافهم أداء كل رابط من لوحة تحكم واحدة.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" id="heroSignup" data-i18n="createFirst">أنشئ أول رابط <span>↗</span></button>
+          <a class="btn btn-ghost btn-large" href="#features"><span class="play-mark">▹</span><span data-i18n="discover">اكتشف المميزات</span></a>
+        </div>
+        <div class="trust-row"><span><i>✓</i><span data-i18n="noCard">لا تحتاج بطاقة دفع</span></span><span><i>✓</i><span data-i18n="ownLinks">روابطك تحت تحكمك</span></span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="visual-glow"></div>
+        <div class="link-card">
+          <div class="link-card-head"><span class="window-dots"><i></i><i></i><i></i></span><span class="mini-label">YOVECT / LINK</span><span class="secure-mark">● SECURE</span></div>
+          <div class="link-card-content">
+            <div class="link-symbol"><img src="/assets/logo.svg" alt=""></div>
+            <div><small data-i18n="smartLink">رابطك الذكي</small><strong>yvct.link/<b>start</b></strong></div>
+            <button class="copy-symbol" type="button" aria-label="Copy">⧉</button>
+          </div>
+          <div class="link-progress"><span></span></div>
+          <div class="link-card-foot"><span><i class="live-dot"></i><b data-i18n="liveTracking">متابعة مباشرة</b></span><span>HTTPS <b class="green">✓</b></span></div>
+        </div>
+        <div class="floating-stat stat-top"><span class="stat-icon">↗</span><small data-i18n="analytics">تحليلات الزيارات</small><strong>+<b>24.8%</b></strong><span class="stat-line"></span></div>
+        <div class="floating-stat stat-bottom"><span class="stat-icon stat-icon-alt">⌁</span><small data-i18n="control">تحكم كامل</small><strong data-i18n="yourLinks">روابطك في مكان واحد</strong><span class="stat-line wide"></span></div>
+        <div class="visual-caption">Y <span>OVECT</span> <b>LINK</b></div>
+      </div>
+    </section>
+
+    <section class="metrics wrap">
+      <div><strong>01</strong><span data-i18n="metricOne">أنشئ رابطك المخصص</span></div>
+      <div><strong>02</strong><span data-i18n="metricTwo">شارك في أي مكان</span></div>
+      <div><strong>03</strong><span data-i18n="metricThree">تابع الأداء بوضوح</span></div>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading"><div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="featuresTag">كل ما تحتاجه</span></div><h2 data-i18n="featuresTitle">أدوات بسيطة.<em> تحكم أكبر.</em></h2><p data-i18n="featuresText">إدارة عملية للروابط، بدون تعقيد أو واجهات مزدحمة.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-main"><div class="feature-icon">↗</div><span class="feature-number">01 / LINKS</span><h3 data-i18n="f1Title">روابط قصيرة مخصصة</h3><p data-i18n="f1Text">أنشئ رابطًا قصيرًا، واختر اسمًا سهل التذكر، وأدر روابطك من لوحة واحدة.</p><div class="feature-demo"><span>yvct.link/</span><b>your-name</b><i>⧉</i></div></article>
+        <article class="feature-card"><div class="feature-icon">▥</div><span class="feature-number">02 / INSIGHTS</span><h3 data-i18n="f2Title">تحليلات واضحة</h3><p data-i18n="f2Text">شاهد إجمالي الزيارات واتجاهها خلال آخر سبعة أيام.</p><div class="mini-bars"><i style="height:30%"></i><i style="height:53%"></i><i style="height:44%"></i><i style="height:76%"></i><i style="height:56%"></i><i style="height:92%"></i><i style="height:68%"></i></div></article>
+        <article class="feature-card"><div class="feature-icon">▦</div><span class="feature-number">03 / QR CODE</span><h3 data-i18n="f3Title">رمز QR جاهز</h3><p data-i18n="f3Text">أنشئ رمزًا بصريًا لكل رابط وشاركه أو احتفظ به.</p><div class="qr-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="feature-card"><div class="feature-icon">◈</div><span class="feature-number">04 / CONTROL</span><h3 data-i18n="f4Title">إدارة سهلة وآمنة</h3><p data-i18n="f4Text">تحكم في روابطك، انسخها أو احذفها، واحتفظ بحسابك محميًا.</p><div class="secure-pill"><span>✓</span> AUTHENTICATED ACCESS</div></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how"><div class="wrap how-inner"><div class="section-heading"><div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="howTag">ابدأ في دقائق</span></div><h2 data-i18n="howTitle">من رابط طويل إلى <em>رابط ذكي.</em></h2></div><div class="steps"><div class="step"><span>01</span><h3 data-i18n="s1Title">أنشئ حسابك</h3><p data-i18n="s1Text">سجّل ببريدك الإلكتروني وأكّد حسابك.</p></div><div class="step"><span>02</span><h3 data-i18n="s2Title">أضف الرابط</h3><p data-i18n="s2Text">الصق الرابط الأصلي واختر اسمًا مختصرًا.</p></div><div class="step"><span>03</span><h3 data-i18n="s3Title">شارك وتابع</h3><p data-i18n="s3Text">انسخ الرابط وتابع الزيارات من لوحة التحكم.</p></div></div></div></section>
+
+    <section class="security-section wrap" id="security"><div class="security-copy"><div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="securityTag">الأمان أولًا</span></div><h2 data-i18n="securityTitle">بياناتك ليست<br><em>للعرض العام.</em></h2><p data-i18n="securityText">كل مستخدم يرى روابطه وبياناته فقط من خلال صلاحيات قاعدة البيانات. مفاتيح الإدارة لا توضع داخل المتصفح.</p><div class="security-points"><span>✓ <b data-i18n="sec1">جلسات تسجيل دخول آمنة</b></span><span>✓ <b data-i18n="sec2">صلاحيات RLS على قاعدة البيانات</b></span><span>✓ <b data-i18n="sec3">اتصال مشفر عبر HTTPS</b></span></div></div><div class="security-visual"><img src="/assets/logo.svg" alt=""><div class="security-ring"></div><span>PRIVATE BY DESIGN</span></div></section>
+    <section class="cta-section wrap"><div><span class="eyebrow"><span class="pulse-dot"></span><span data-i18n="ctaTag">ابدأ الآن</span></span><h2 data-i18n="ctaTitle">اجعل كل رابط <em>يعمل بذكاء.</em></h2><p data-i18n="ctaText">أنشئ حسابك وابدأ بتنظيم روابطك.</p></div><button class="btn btn-primary btn-large" id="bottomSignup" data-i18n="getStarted">ابدأ الآن <span>↗</span></button></section>
+  </main>
+
+  <main id="appView" class="app-view hidden">
+    <aside class="sidebar">
+      <a class="brand side-brand" href="#"><img src="/assets/logo.svg" alt=""><span>YOVECT <b>LINK</b><small>YOUR LINK WORKSPACE</small></span></a>
+      <div class="side-label" data-i18n="workspace">مساحة العمل</div>
+      <button class="side-link active" data-page="overview"><span>▦</span><b data-i18n="overview">نظرة عامة</b></button>
+      <button class="side-link" data-page="links"><span>↗</span><b data-i18n="myLinks">روابطي</b></button>
+      <button class="side-link" data-page="analytics"><span>⌁</span><b data-i18n="analytics">التحليلات</b></button>
+      <div class="side-label side-label-spaced" data-i18n="account">الحساب</div>
+      <button class="side-link" data-page="earnings"><span>◈</span><b data-i18n="earnings">الأرباح والسحب</b><i class="soon-dot"></i></button>
+      <button class="side-link" data-page="settings"><span>⚙</span><b data-i18n="settings">الإعدادات</b></button>
+      <div class="sidebar-bottom"><div class="help-card"><span>✦</span><b data-i18n="needHelp">تحتاج مساعدة؟</b><small data-i18n="helpText">تواصل معنا عند مواجهة مشكلة.</small><a href="mailto:support@yovect.com">support@yovect.com ↗</a></div><button class="side-link logout-link" id="logoutBtn"><span>↪</span><b data-i18n="logout">تسجيل الخروج</b></button></div>
+    </aside>
+    <section class="dashboard-area">
+      <div class="dash-top"><div><span class="dash-date" id="dashDate"></span><h1 id="pageTitle" data-i18n="overview">نظرة عامة</h1></div><div class="dash-user"><button class="icon-btn" id="dashTheme">◐</button><button class="language-btn" id="dashLanguage">EN</button><div class="user-chip"><span class="user-avatar" id="userInitial">Y</span><span><b id="userName">YOVECT USER</b><small id="userEmail">account@email.com</small></span></div></div></div>
+      <div class="dashboard-content">
+        <section class="dash-page active" id="page-overview">
+          <div class="welcome-banner"><div><span class="welcome-label" data-i18n="welcome">أهلًا بك في YOVECT LINK</span><h2 data-i18n="welcomeTitle">كل روابطك، في مكان واحد.</h2><p data-i18n="welcomeText">أنشئ رابطًا جديدًا أو راجع أداء روابطك الحالية.</p><button class="btn btn-primary" data-action="new-link" data-i18n="newLink">إنشاء رابط جديد +</button></div><div class="banner-art"><div class="banner-ring"></div><img src="/assets/logo.svg" alt=""></div></div>
+          <div class="stats-grid"><article class="stat-box"><span data-i18n="totalLinks">إجمالي الروابط</span><strong id="totalLinks">—</strong><small data-i18n="yourLinksCount">روابطك المنشأة</small><i>↗</i></article><article class="stat-box"><span data-i18n="totalVisits">إجمالي الزيارات</span><strong id="totalVisits">—</strong><small data-i18n="allTimeOpens">مرات فتح الروابط المسجلة</small><i>⌁</i></article><article class="stat-box"><span data-i18n="visitsWeek">زيارات آخر 7 أيام</span><strong id="weekVisits">—</strong><small data-i18n="recentActivity">النشاط الأخير</small><i>▥</i></article><article class="stat-box"><span data-i18n="accountStatus">حالة الحساب</span><strong class="status-live" data-i18n="active">نشط</strong><small data-i18n="verifiedSession">جلسة موثقة</small><i>✓</i></article></div>
+          <div class="content-grid"><article class="panel panel-chart"><div class="panel-heading"><div><h3 data-i18n="activityTitle">نشاط الزيارات</h3><p data-i18n="activitySub">حركة الزيارات خلال آخر أسبوع</p></div><span class="period-chip">7 DAYS</span></div><div id="overviewChart" class="chart-area"><div class="empty-chart" data-i18n="loading">جارٍ التحميل...</div></div></article><article class="panel quick-panel"><div class="panel-heading"><div><h3 data-i18n="quickActions">إجراءات سريعة</h3><p data-i18n="quickSub">اختصارات لإدارة روابطك</p></div></div><button class="quick-action" data-action="new-link"><span>＋</span><b data-i18n="createShort">إنشاء رابط قصير</b><i>↗</i></button><button class="quick-action" data-page="links"><span>▤</span><b data-i18n="manageLinks">إدارة الروابط</b><i>↗</i></button><button class="quick-action" data-page="analytics"><span>⌁</span><b data-i18n="viewReports">عرض التقارير</b><i>↗</i></button></article></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h3 data-i18n="recentLinks">أحدث الروابط</h3><p data-i18n="recentLinksSub">آخر الروابط التي أنشأتها</p></div><button class="text-button" data-page="links" data-i18n="viewAll">عرض الكل ←</button></div><div id="recentLinksTable"><div class="empty-state" data-i18n="noLinks">لا توجد روابط بعد. أنشئ أول رابط لك.</div></div></article>
+        </section>
+        <section class="dash-page" id="page-links">
+          <div class="page-intro"><div><h2 data-i18n="myLinks">روابطي</h2><p data-i18n="manageSub">أنشئ روابطك القصيرة ونظّمها وتابعها.</p></div><button class="btn btn-primary" data-action="new-link" data-i18n="newLink">إنشاء رابط جديد +</button></div>
+          <div class="panel links-panel"><div class="list-toolbar"><div class="search-box"><span>⌕</span><input id="linkSearch" placeholder="ابحث في روابطك..." data-i18n-placeholder="searchLinks"></div><span class="count-label" id="linksCount">0 LINKS</span></div><div id="linksList"><div class="empty-state" data-i18n="noLinks">لا توجد روابط بعد. أنشئ أول رابط لك.</div></div></div>
+        </section>
+        <section class="dash-page" id="page-analytics">
+          <div class="page-intro"><div><h2 data-i18n="analytics">التحليلات</h2><p data-i18n="analyticsSub">إحصاءات الزيارات المسجلة لروابطك.</p></div><span class="period-chip">LAST 7 DAYS</span></div>
+          <div class="stats-grid analytics-stats"><article class="stat-box"><span data-i18n="totalVisits">إجمالي الزيارات</span><strong id="analyticsTotal">—</strong><small data-i18n="rawVisits">فتح الروابط المسجل</small></article><article class="stat-box"><span data-i18n="visitsWeek">زيارات آخر 7 أيام</span><strong id="analyticsWeek">—</strong><small data-i18n="recentActivity">النشاط الأخير</small></article><article class="stat-box"><span data-i18n="managedLinks">الروابط المُدارة</span><strong id="analyticsLinks">—</strong><small data-i18n="ownedLinks">روابط مرتبطة بحسابك</small></article></div>
+          <article class="panel panel-chart full-chart"><div class="panel-heading"><div><h3 data-i18n="weeklyTrend">اتجاه الزيارات الأسبوعي</h3><p data-i18n="weeklyTrendSub">عدد مرات فتح الروابط المسجلة يوميًا</p></div></div><div id="analyticsChart" class="chart-area"></div><p class="data-note" data-i18n="analyticsNote">هذه أرقام فتح الروابط كما سجلها الخادم، وليست مشاهدات إعلانية أو زيارات مؤهلة للدفع.</p></article>
+        </section>
+        <section class="dash-page" id="page-earnings">
+          <div class="page-intro"><div><h2 data-i18n="earnings">الأرباح والسحب</h2><p data-i18n="earningsSub">متابعة الرصيد وطلبات السحب.</p></div><span class="status-pill pending" data-i18n="notActive">غير مفعّل بعد</span></div>
+          <div class="notice-card"><span>ⓘ</span><div><b data-i18n="earningsNoticeTitle">نظام تحقيق الأرباح لم يُفعّل بعد</b><p data-i18n="earningsNotice">لا يوجد مزوّد إعلانات أو تحقق من الزيارات المؤهلة متصل حاليًا؛ لذلك لن نعرض أرباحًا تقديرية أو نسمح بطلب سحب غير حقيقي. ستظهر بيانات الأرباح هنا بعد ربط مزوّد موثوق واعتماد آلية التحقق.</p></div></div>
+          <div class="stats-grid"><article class="stat-box"><span data-i18n="confirmedBalance">الرصيد المؤكد</span><strong>—</strong><small data-i18n="providerPending">بانتظار تفعيل المصدر</small></article><article class="stat-box"><span data-i18n="pendingBalance">قيد المراجعة</span><strong>—</strong><small data-i18n="providerPending">بانتظار تفعيل المصدر</small></article><article class="stat-box"><span data-i18n="paidOut">إجمالي المدفوع</span><strong>—</strong><small data-i18n="providerPending">بانتظار تفعيل المصدر</small></article></div>
+          <article class="panel"><div class="panel-heading"><div><h3 data-i18n="payoutMethods">طرق السحب المتاحة في التصميم</h3><p data-i18n="payoutSub">لن يتم حفظ بيانات دفع قبل تأمين مفاتيح التشفير وإجراءات التحقق.</p></div></div><div class="payout-options"><span>Vodafone Cash</span><span>InstaPay</span><span>PayPal</span></div></article>
+        </section>
+        <section class="dash-page" id="page-settings">
+          <div class="page-intro"><div><h2 data-i18n="settings">الإعدادات</h2><p data-i18n="settingsSub">تحكم في تفضيلات الحساب والمظهر.</p></div></div>
+          <div class="settings-layout"><article class="panel settings-panel"><h3 data-i18n="profileTitle">الملف الشخصي</h3><label data-i18n="displayName">الاسم الظاهر</label><input id="displayNameInput" class="form-input" maxlength="50" placeholder="Your name"><label data-i18n="emailAddress">البريد الإلكتروني</label><input id="settingsEmail" class="form-input" disabled><button class="btn btn-primary" id="saveProfile" data-i18n="saveChanges">حفظ التغييرات</button></article><article class="panel settings-panel"><h3 data-i18n="preferences">التفضيلات</h3><label data-i18n="language">لغة الواجهة</label><div class="setting-choice"><button id="settingsArabic">العربية</button><button id="settingsEnglish">English</button></div><label data-i18n="appearance">المظهر</label><div class="setting-choice"><button id="settingsDark" data-i18n="darkMode">داكن</button><button id="settingsLight" data-i18n="lightMode">فاتح</button><button id="settingsSystem" data-i18n="systemMode">تلقائي</button></div><div class="settings-note" data-i18n="privacyHint">لا تضع كلمات مرور أو مفاتيح سرية في أي مكان داخل الموقع.</div></article></div>
+        </section>
+      </div>
+      <footer class="dash-footer"><span>© <span id="yearNow"></span> YOVECT LINK</span><span data-i18n="footerText">إدارة روابطك بوضوح وأمان.</span><a href="#security" data-i18n="privacyPolicy">الخصوصية والأمان</a></footer>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-modal"><button class="modal-close" id="authClose" aria-label="Close">×</button><div class="modal-brand"><img src="/assets/logo.svg" alt=""><span>YOVECT <b>LINK</b></span></div><div class="auth-tabs"><button class="selected" data-auth-tab="login" data-i18n="login">تسجيل الدخول</button><button data-auth-tab="signup" data-i18n="signup">إنشاء حساب</button></div><h2 id="authTitle" data-i18n="loginWelcome">مرحبًا بعودتك</h2><p class="auth-sub" id="authSubtitle" data-i18n="loginSubtitle">سجّل الدخول لإدارة روابطك.</p><form id="authForm"><div id="nameField" class="field-wrap hidden"><label data-i18n="displayName">الاسم الظاهر</label><input class="form-input" name="name" autocomplete="name" maxlength="50"></div><div class="field-wrap"><label data-i18n="emailAddress">البريد الإلكتروني</label><input class="form-input" type="email" name="email" autocomplete="email" required placeholder="name@example.com"></div><div class="field-wrap" id="passwordField"><label data-i18n="password">كلمة المرور</label><input class="form-input" type="password" name="password" autocomplete="current-password" minlength="8" required></div><button type="button" class="forgot-link" id="forgotPassword" data-i18n="forgotPassword">نسيت كلمة المرور؟</button><button class="btn btn-primary btn-large auth-submit" type="submit" id="authSubmit" data-i18n="login">تسجيل الدخول</button></form><div class="auth-message" id="authMessage" role="status"></div><p class="auth-terms" data-i18n="authTerms">باستخدامك للموقع، أنت توافق على شروط الاستخدام وسياسة الخصوصية.</p></div>
+  </div>
+  <div class="modal-backdrop hidden" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle"><div class="auth-modal link-modal"><button class="modal-close" id="linkClose" aria-label="Close">×</button><div class="modal-brand"><img src="/assets/logo.svg" alt=""><span>YOVECT <b>LINK</b></span></div><h2 id="linkModalTitle" data-i18n="createShort">إنشاء رابط قصير</h2><p class="auth-sub" data-i18n="createSub">ضع الرابط الأصلي واختر اسمًا مختصرًا.</p><form id="createLinkForm"><div class="field-wrap"><label data-i18n="destinationUrl">الرابط الأصلي</label><input class="form-input" type="url" id="destinationUrl" required maxlength="2048" placeholder="https://example.com/page"></div><div class="field-wrap"><label data-i18n="linkTitle">اسم الرابط (اختياري)</label><input class="form-input" id="linkTitle" maxlength="120" placeholder="My campaign"></div><div class="field-wrap"><label data-i18n="customSlug">اسم مختصر مخصص (اختياري)</label><div class="slug-input"><span>yvct.link/s/</span><input class="form-input" id="customSlug" minlength="4" maxlength="32" pattern="[A-Za-z0-9_-]{4,32}" placeholder="your-name"></div><small class="input-hint" data-i18n="slugHint">4 إلى 32 حرفًا إنجليزيًا أو رقمًا أو - أو _</small></div><button class="btn btn-primary btn-large auth-submit" type="submit" id="createLinkSubmit" data-i18n="createLink">إنشاء الرابط</button></form><div class="auth-message" id="createLinkMessage" role="status"></div></div></div>
+  <div class="modal-backdrop hidden" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle"><div class="auth-modal qr-modal"><button class="modal-close" id="qrClose" aria-label="Close">×</button><h2 id="qrTitle" data-i18n="qrTitle">رمز QR للرابط</h2><canvas id="qrCanvas" width="260" height="260"></canvas><p id="qrUrl" class="qr-url"></p><button class="btn btn-primary btn-large auth-submit" id="downloadQr" data-i18n="downloadQr">تنزيل رمز QR</button></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"YOVECT LINK","description":"Short links and link analytics","inLanguage":["ar","en"]}</script>
+</body>
+</html>
