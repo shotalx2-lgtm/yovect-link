@@ -40,6 +40,7 @@ The older Vercel project named `yovect-link` is separate and is not the deployme
 - Create short links with optional custom slug, title, and expiration
 - List, search, copy, QR download, edit title/expiration, pause, resume, and delete links
 - Seven-day visit chart and summary counters using server-recorded link opens
+- Per-link analytics: lifetime opens, seven-day trend, device types, and referring hosts (latest 10,000 events sampled)
 - Isolated interactive demo mode at `/?demo=1`; demo changes stay in memory and are not saved to real accounts
 - Bilingual privacy and terms pages
 
@@ -49,11 +50,11 @@ The deployed `yovect-link-api` function currently supports:
 
 - Public short-link resolution and visit-event insertion
 - Authenticated link listing, creation, update, and deletion
-- Authenticated visit totals and seven-day analytics
+- Authenticated visit totals, seven-day analytics, and per-link analytics grouped by device/referrer/country
 
 The Edge Function validates the user token server-side. Its service-role key is read only from Supabase server-side environment variables and must never be added to browser code or committed to GitHub.
 
-The file under `supabase/functions` is a source-controlled snapshot of the deployed function. Editing that file alone does not change the live Supabase function; a separate reviewed deployment is required.
+The file under `supabase/functions` is the source-controlled API function and is currently deployed as version 6. Future edits to that file still require a separate reviewed deployment to Supabase.
 
 ## Earnings and payouts — not active
 
